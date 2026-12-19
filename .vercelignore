@@ -1,0 +1,8 @@
+# Strictly exclude local secrets & build artifacts from Vercel uploads
+.env
+.env.local
+.env*.local
+node_modules
+.next
+.git
+*.log
