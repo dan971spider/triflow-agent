@@ -203,9 +203,9 @@ export function buildFallbackPlan(
     : req.budget.includes("Claude")
     ? "US$ 20 / 月（既有 Claude Pro ＋ Gemini Helium / GPT-6.2 Sol 免費層）"
     : req.budget.includes("ChatGPT")
-    ? "US$ 20 / 月（既有 ChatGPT Plus ＋ Gemini Helium / Claude Sonnet 5.5 免費層）"
+    ? "US$ 20 / 月（既有 ChatGPT Plus ＋ Gemini Helium / Claude Sonnet 5.6 免費層）"
     : req.budget.includes("Gemini")
-    ? "US$ 20 / 月（既有 Gemini 訂閱 ＋ Claude Sonnet 5.5 / GPT-6.2 Sol 免費層）"
+    ? "US$ 20 / 月（既有 Gemini 訂閱 ＋ Claude Sonnet 5.6 / GPT-6.2 Sol 免費層）"
     : "US$ 60 / 月（三巨頭 2026/12 旗艦全開極速流水線）";
 
   const handoffSuffix = isDraftV1
@@ -217,7 +217,7 @@ export function buildFallbackPlan(
 
   if (scenario === "academic") {
     return {
-      summary: `以 12/18 最新發布且免費開放 1M 長視窗的 Gemini Helium 聯網消化 15+ 篇論文並查核出處，交棒 Claude Sonnet 5.5（搭配 Claude Conjectures）精煉嚴謹學術論述，最後由 GPT-6.2 Sol 於 Canvas 完成 12 頁簡報講稿並以 Gemini 4 Live Duplex 1 模擬教授口試${clarifiedNote}。`,
+      summary: `以 12/18 最新發布且免費開放 1M 長視窗的 Gemini Helium 聯網消化 15+ 篇論文並查核出處，交棒 Claude Sonnet 5.6（搭配 Claude Conjectures）精煉嚴謹學術論述，最後由 GPT-6.2 Sol 於 Canvas 完成 12 頁簡報講稿並以 Gemini 4 Live Duplex 1 模擬教授口試${clarifiedNote}。`,
       capabilityDeltas: [
         {
           tool: "Gemini",
@@ -231,11 +231,11 @@ export function buildFallbackPlan(
         },
         {
           tool: "Claude",
-          featureName: "Claude Sonnet 5.5 + Claude Conjectures（2026/12/18 科學推演）",
+          featureName: "Claude Sonnet 5.6 + Claude Conjectures（2026/12/18 科學推演）",
           oldWay:
             "❌ 舊做法／已退役模型對比：過去舊世代 Claude 3.5 / 4 僅能單純改寫段落，難以針對研究假設主動推演反方盲點。",
           newWay:
-            "結合 12 月最新 Claude Conjectures 探索研究假設缺口，並由 Claude Sonnet 5.5 在 Artifacts 產出台灣學術繁中長文與架構圖。",
+            "結合 12 月最新 Claude Conjectures 探索研究假設缺口，並由 Claude Sonnet 5.6 在 Artifacts 產出台灣學術繁中長文與架構圖。",
           whyItMatters:
             "同時拉高論文「問題意識深度」與台灣繁體中文學術書寫自然度。",
         },
@@ -254,7 +254,7 @@ export function buildFallbackPlan(
         savedHoursPerWeek: "15.5 小時",
         recommendedStackCost: recommendedCostLabel,
         freeAlternativeNote: zeroCost
-          ? "全程 $0 最新平替：Gemini App 免費版直用 12/18 最新 Gemini Helium (1M 視窗) → Claude 免費層集中呼叫 Sonnet 5.5 單輪成稿 → ChatGPT 免費層 GPT-6.2 Sol 收斂簡報。"
+          ? "全程 $0 最新平替：Gemini App 免費版直用 12/18 最新 Gemini Helium (1M 視窗) → Claude 免費層集中呼叫 Sonnet 5.6 單輪成稿 → ChatGPT 免費層 GPT-6.2 Sol 收斂簡報。"
           : "若臨時需擴大至 50+ 份文獻交叉比對，可搭配免費 Gemini Helium + NotebookLM 雙重佐證，零額外訂閱支出。",
         efficiencyBoostPercent: 360,
       },
@@ -278,14 +278,14 @@ export function buildFallbackPlan(
           stepNumber: 2,
           title: "研究假設深度推演與核心章節／架構圖撰寫",
           provider: "claude",
-          recommendedModel: "Claude Sonnet 5.5",
+          recommendedModel: "Claude Sonnet 5.6",
           releaseTag: "2026/12 現役主力",
           exactFeature: "Claude Artifacts + Claude Conjectures 假設推演思維",
           whyThisTool:
-            "Claude Sonnet 5.5 在嚴謹長文論證與台灣學術繁體中文語感上表現極佳，付費戶更可切換 Opus 5.5 或啟用 12/18 最新 Claude Conjectures 強化研究深度。",
+            "Claude Sonnet 5.6 在嚴謹長文論證與台灣學術繁體中文語感上表現極佳，付費戶更可切換 Opus 5.6 或啟用 12/18 最新 Claude Conjectures 強化研究深度。",
           freeTierTip: quotaSuffix(
-            "可用 Claude 免費版 Sonnet 5.5 生成研究正文與架構圖。",
-            "Claude 免費層提供最新 Sonnet 5.5 滾動時段配額（每 5 小時重置）：請將 Step 1 產出的結構化摘要「一次性完整貼入」，指定在 Artifacts 單輪產出全文初稿＋Mermaid 研究架構圖，避免零碎追問。"
+            "可用 Claude 免費版 Sonnet 5.6 生成研究正文與架構圖。",
+            "Claude 免費層提供最新 Sonnet 5.6 滾動時段配額（每 5 小時重置）：請將 Step 1 產出的結構化摘要「一次性完整貼入」，指定在 Artifacts 單輪產出全文初稿＋Mermaid 研究架構圖，避免零碎追問。"
           ),
           readyPrompt: `請根據以下由 Gemini Helium 查證完成的【文獻觀點對照表與章節大綱】，在 Claude Artifacts 中撰寫高品質繁體中文研究報告核心內容：\n- 語氣要求：台灣學術繁體中文（避免生硬翻譯腔，論述客觀嚴密）。\n- 結構要求：包含研究背景與假設推演、核心文獻評析、分析架構（請附上一張 Mermaid flowchart 架構圖）與具體結論建議。\n- 每個論點皆須保留對應的真實來源標記。\n${handoffSuffix}`,
         },
@@ -302,17 +302,17 @@ export function buildFallbackPlan(
             "用 ChatGPT 免費版 GPT-6.2 Sol 整理成 12 頁簡報大綱。",
             "ChatGPT 免費層可流暢運行 GPT-6.2 Sol 與 Canvas 局部微調（只改單頁不重跑全文，省下 70% 額度）；講稿定稿後可開啟免費 Gemini 4 Live Duplex 1 進行 5 分鐘零延遲語音口試演練。"
           ),
-          readyPrompt: `請將以下由 Claude Sonnet 5.5 完成的【研究報告核心內容】，轉換為 12 頁上台簡報規格：\n1. 每頁請列出：【投影片標題（一句話結論）】、【畫面 3 個視覺重點（每點不超過 18 字）】、【建議圖表型態】與【60 秒自然口語逐字講稿】。\n2. 最後附上「指導教授最可能犀利追問的 5 個方法論問題」與高分應答策略。\n${handoffSuffix}`,
+          readyPrompt: `請將以下由 Claude Sonnet 5.6 完成的【研究報告核心內容】，轉換為 12 頁上台簡報規格：\n1. 每頁請列出：【投影片標題（一句話結論）】、【畫面 3 個視覺重點（每點不超過 18 字）】、【建議圖表型態】與【60 秒自然口語逐字講稿】。\n2. 最後附上「指導教授最可能犀利追問的 5 個方法論問題」與高分應答策略。\n${handoffSuffix}`,
         },
       ],
-      step1ExecutionPrompt: `你現在是頂尖學術研究策略師。請針對專案需求：「${req.project}」${clarifiedNote}，直接產出第一階段可直接採用的【專題研究藍圖與文獻證據矩陣初稿】（台灣繁體中文，對齊 2026/12 最新 Gemini Helium → Claude Sonnet 5.5 → GPT-6.2 Sol 工作流）：\n1. 研究題目精煉建議（提供 2 個具學術亮點的切角）\n2. 核心研究架構表（章節、核心論點、所需佐證資料類型、篇幅配比）\n3. 關鍵議題正反觀點與分析維度矩陣（Markdown 表格）\n4. 12 頁口頭簡報黃金敘事結構預覽與 3 天倒數執行時程表。`,
+      step1ExecutionPrompt: `你現在是頂尖學術研究策略師。請針對專案需求：「${req.project}」${clarifiedNote}，直接產出第一階段可直接採用的【專題研究藍圖與文獻證據矩陣初稿】（台灣繁體中文，對齊 2026/12 最新 Gemini Helium → Claude Sonnet 5.6 → GPT-6.2 Sol 工作流）：\n1. 研究題目精煉建議（提供 2 個具學術亮點的切角）\n2. 核心研究架構表（章節、核心論點、所需佐證資料類型、篇幅配比）\n3. 關鍵議題正反觀點與分析維度矩陣（Markdown 表格）\n4. 12 頁口頭簡報黃金敘事結構預覽與 3 天倒數執行時程表。`,
       sources: [
         {
           title: "Google DeepMind / AI Studio — Gemini Helium 與 Gemini 4 模型家族官方文件 (2026/12)",
           url: FRONTIER_MODEL_CATALOG.gemini.officialUrl,
         },
         {
-          title: "Anthropic Documentation — Claude 5.5 家族、Fable 5.2 與 Conjectures 總覽",
+          title: "Anthropic Documentation — Claude 5.6 家族、Fable 5.2 與 Conjectures 總覽",
           url: FRONTIER_MODEL_CATALOG.claude.officialUrl,
         },
         {
@@ -322,7 +322,7 @@ export function buildFallbackPlan(
       ],
       searchQueries: [
         "Google Gemini Helium 2026 December release 1M context free tier",
-        "Anthropic Claude Sonnet 5.5 Claude Conjectures December 2026",
+        "Anthropic Claude Sonnet 5.6 Claude Conjectures December 2026",
         "OpenAI GPT-6.3 Astra GPT-6.2 Sol Canvas features 2026",
       ],
       verifiedAt: SNAPSHOT_VERIFIED_DATE,
@@ -331,7 +331,7 @@ export function buildFallbackPlan(
 
   if (scenario === "saas") {
     return {
-      summary: `先由 12/18 最新 Gemini Helium 聯網掃描競品定價與最新 SDK 變更，再交給您主力訂閱的 Claude Opus 5.5（搭配 Claude Code + MCP Tunnels）產出零型別錯誤的 Next.js + Supabase 全端程式碼，最後由 12/11 新發布旗艦 GPT-6.3 Astra 執行深度推理資安紅隊稽核${clarifiedNote}。`,
+      summary: `先由 12/18 最新 Gemini Helium 聯網掃描競品定價與最新 SDK 變更，再交給您主力訂閱的 Claude Opus 5.6（搭配 Claude Code + MCP Tunnels）產出零型別錯誤的 Next.js + Supabase 全端程式碼，最後由 12/11 新發布旗艦 GPT-6.3 Astra 執行深度推理資安紅隊稽核${clarifiedNote}。`,
       capabilityDeltas: [
         {
           tool: "Gemini",
@@ -345,11 +345,11 @@ export function buildFallbackPlan(
         },
         {
           tool: "Claude",
-          featureName: "Claude Opus 5.5 + Claude Code & MCP Tunnels",
+          featureName: "Claude Opus 5.6 + Claude Code & MCP Tunnels",
           oldWay:
             "❌ 舊做法／已退役模型對比：早期舊世代 Claude 3.5 / 4 手動複製貼上單一檔案，資料庫 Schema 與前端型別頻繁脫節。",
           newWay:
-            "以主力 Claude Opus 5.5 搭配 Claude Code + MCP Tunnels 直連本地專案脈絡與 DB Schema，跨檔案一次寫齊 RLS SQL、API 與 UI。",
+            "以主力 Claude Opus 5.6 搭配 Claude Code + MCP Tunnels 直連本地專案脈絡與 DB Schema，跨檔案一次寫齊 RLS SQL、API 與 UI。",
           whyItMatters:
             "充分榨乾單訂 Claude Pro 最高價值，多檔案全端 `npm run build` 一次通過率大幅躍升。",
         },
@@ -368,8 +368,8 @@ export function buildFallbackPlan(
         savedHoursPerWeek: "19.5 小時",
         recommendedStackCost: recommendedCostLabel,
         freeAlternativeNote: zeroCost
-          ? "零元獨立開發路線：Google AI Studio / Gemini App 免費跑最新 Gemini Helium 鎖定架構 → Claude 免費層 Sonnet 5.5 分模組實作 → ChatGPT 免費層 GPT-6.2 Sol 資安驗收。"
-          : "主力單訂 Claude Pro 暢用 Claude Opus 5.5 + Claude Code 寫核心系統，其餘聯網查 SDK（Gemini Helium）與異質稽核皆用免費配額補位，免訂三家省下 $40/月。",
+          ? "零元獨立開發路線：Google AI Studio / Gemini App 免費跑最新 Gemini Helium 鎖定架構 → Claude 免費層 Sonnet 5.6 分模組實作 → ChatGPT 免費層 GPT-6.2 Sol 資安驗收。"
+          : "主力單訂 Claude Pro 暢用 Claude Opus 5.6 + Claude Code 寫核心系統，其餘聯網查 SDK（Gemini Helium）與異質稽核皆用免費配額補位，免訂三家省下 $40/月。",
         efficiencyBoostPercent: 395,
       },
       pipeline: [
@@ -392,16 +392,16 @@ export function buildFallbackPlan(
           stepNumber: 2,
           title: "Supabase RLS 安全架構與全端核心程式碼實作",
           provider: "claude",
-          recommendedModel: "Claude Opus 5.5",
+          recommendedModel: "Claude Opus 5.6",
           releaseTag: "2026 長程寫扣主力",
           exactFeature: "Claude Code + MCP Tunnels + Artifacts 全端工程",
           whyThisTool:
-            "Claude Opus 5.5（claude-opus-5-5）是目前長程寫扣、大型 TypeScript 型別一致性與乾淨架構實作的黃金標準，完美匹配您的 Claude 訂閱（免費戶可無縫改用 Sonnet 5.5）。",
+            "Claude Opus 5.6（claude-opus-5-6）是目前長程寫扣、大型 TypeScript 型別一致性與乾淨架構實作的黃金標準，完美匹配您的 Claude 訂閱（免費戶可無縫改用 Sonnet 5.6）。",
           freeTierTip: quotaSuffix(
-            "把規格交給 Claude Opus 5.5（或免費層 Sonnet 5.5）實作核心程式碼。",
-            "已訂 Claude Pro 可於 Claude Code / Projects 釘選 Step 1 規格並以 Opus 5.5 高效產出；若為 $0 免費黨，改選 Claude Sonnet 5.5 按「SQL+型別 → API → UI」分 3 批請求即可零成本完成。"
+            "把規格交給 Claude Opus 5.6（或免費層 Sonnet 5.6）實作核心程式碼。",
+            "已訂 Claude Pro 可於 Claude Code / Projects 釘選 Step 1 規格並以 Opus 5.6 高效產出；若為 $0 免費黨，改選 Claude Sonnet 5.6 按「SQL+型別 → API → UI」分 3 批請求即可零成本完成。"
           ),
-          readyPrompt: `請依據以下由 Gemini Helium 鎖定的【SaaS MVP 技術規格與資料表契約】，以 Claude Opus 5.5 工程標準產出可直接執行的生產級程式碼：\n1. PostgreSQL / Supabase Migration SQL（必須包含嚴格的 Row Level Security (RLS) 政策與索引）。\n2. TypeScript 共用型別定義與訂閱配額滑動限流 Guard。\n3. 金流 Webhook 狀態同步 API Route（強制簽章驗證與冪等性 Idempotency 防重送）。\n${handoffSuffix}`,
+          readyPrompt: `請依據以下由 Gemini Helium 鎖定的【SaaS MVP 技術規格與資料表契約】，以 Claude Opus 5.6 工程標準產出可直接執行的生產級程式碼：\n1. PostgreSQL / Supabase Migration SQL（必須包含嚴格的 Row Level Security (RLS) 政策與索引）。\n2. TypeScript 共用型別定義與訂閱配額滑動限流 Guard。\n3. 金流 Webhook 狀態同步 API Route（強制簽章驗證與冪等性 Idempotency 防重送）。\n${handoffSuffix}`,
         },
         {
           stepNumber: 3,
@@ -419,10 +419,10 @@ export function buildFallbackPlan(
           readyPrompt: `你現在是嚴格的 SaaS 資安與可靠性紅隊總監（GPT-6.3 Astra 深度推理模式）。請審查以下【認證、配額限流與訂閱 Webhook 程式碼】：\n1. 逐一獵捕是否存在越權存取（IDOR）、Webhook 簽章繞過、Race Condition 或金鑰外洩風險。\n2. 針對每個風險給出具體修補後程式碼 Diff。\n3. 產出 Vercel 正式環境上線前 10 點必檢清單。\n${handoffSuffix}`,
         },
       ],
-      step1ExecutionPrompt: `你現在是頂級 SaaS 系統架構師。請針對專案：「${req.project}」${clarifiedNote}，產出第一階段可直接落地的【7 天上線 SaaS MVP 架構藍圖與技術規格書】（台灣繁體中文，對齊 2026/12 最新 Gemini Helium → Claude Opus 5.5 → GPT-6.3 Astra 工程接力）：\n1. 產品核心價值主張與 Free / Pro 訂閱方案定價矩陣（Markdown 表格）\n2. 系統架構與核心資料表 Schema（含欄位型別與 RLS 權限規則摘要）\n3. 關鍵 API 路由設計與金流／配額防護機制\n4. 7 天衝刺開發排程（Day 1 ~ Day 7 每日模型分工與交付里程碑）。`,
+      step1ExecutionPrompt: `你現在是頂級 SaaS 系統架構師。請針對專案：「${req.project}」${clarifiedNote}，產出第一階段可直接落地的【7 天上線 SaaS MVP 架構藍圖與技術規格書】（台灣繁體中文，對齊 2026/12 最新 Gemini Helium → Claude Opus 5.6 → GPT-6.3 Astra 工程接力）：\n1. 產品核心價值主張與 Free / Pro 訂閱方案定價矩陣（Markdown 表格）\n2. 系統架構與核心資料表 Schema（含欄位型別與 RLS 權限規則摘要）\n3. 關鍵 API 路由設計與金流／配額防護機制\n4. 7 天衝刺開發排程（Day 1 ~ Day 7 每日模型分工與交付里程碑）。`,
       sources: [
         {
-          title: "Anthropic Documentation — Claude Opus 5.5、Claude Code 與 MCP Tunnels 開發指南",
+          title: "Anthropic Documentation — Claude Opus 5.6、Claude Code 與 MCP Tunnels 開發指南",
           url: FRONTIER_MODEL_CATALOG.claude.officialUrl,
         },
         {
@@ -435,7 +435,7 @@ export function buildFallbackPlan(
         },
       ],
       searchQueries: [
-        "Claude Opus 5.5 Claude Code MCP Tunnels fullstack SaaS 2026",
+        "Claude Opus 5.6 Claude Code MCP Tunnels fullstack SaaS 2026",
         "Gemini Helium coding 1M context Google Search grounding December 2026",
         "OpenAI GPT-6.3 Astra code security audit release December 2026",
       ],
@@ -445,7 +445,7 @@ export function buildFallbackPlan(
 
   if (scenario === "creator") {
     return {
-      summary: `透過 12/18 最新 Gemini Helium 即時捕捉全球爆款趨勢，交由 Claude Sonnet 5.5 精寫零 AI 塑膠味的台灣口語強鉤子口播稿，再以高速 GPT-6.2 Sol 批次拆出 10 支分鏡表，最後串聯 12/8 新發布 Nano Banana 3 與 Gemini Omni 1.2 Flash（搭 Lyria 4）一鍵量產視覺與動態 B-Roll${clarifiedNote}。`,
+      summary: `透過 12/18 最新 Gemini Helium 即時捕捉全球爆款趨勢，交由 Claude Sonnet 5.6 精寫零 AI 塑膠味的台灣口語強鉤子口播稿，再以高速 GPT-6.2 Sol 批次拆出 10 支分鏡表，最後串聯 12/8 新發布 Nano Banana 3 與 Gemini Omni 1.2 Flash（搭 Lyria 4）一鍵量產視覺與動態 B-Roll${clarifiedNote}。`,
       capabilityDeltas: [
         {
           tool: "Gemini",
@@ -459,11 +459,11 @@ export function buildFallbackPlan(
         },
         {
           tool: "Claude",
-          featureName: "Claude Sonnet 5.5 + Writing Styles 台灣自然口語引擎",
+          featureName: "Claude Sonnet 5.6 + Writing Styles 台灣自然口語引擎",
           oldWay:
             "❌ 舊做法／已退役模型對比：早期舊世代模型寫出的腳本充滿「家人們／大家好今天分享」塑膠翻譯腔，前 3 秒滑走率超過 65%。",
           newWay:
-            "用最新 Claude Sonnet 5.5 鎖定個人口頭禪與反常識黃金 3 秒鉤子，節奏短促犀利、台灣在地語感極度自然。",
+            "用最新 Claude Sonnet 5.6 鎖定個人口頭禪與反常識黃金 3 秒鉤子，節奏短促犀利、台灣在地語感極度自然。",
           whyItMatters:
             "顯著拉高前 3 秒完播留存率與留言區真實互動率。",
         },
@@ -482,8 +482,8 @@ export function buildFallbackPlan(
         savedHoursPerWeek: "17.5 小時",
         recommendedStackCost: recommendedCostLabel,
         freeAlternativeNote: zeroCost
-          ? "零元創作者平替：Gemini App 免費版 Helium 抓 10 組趨勢選題＋免費體驗 Nano Banana 3 生圖 → Claude 免費層 Sonnet 5.5 分批寫稿 → ChatGPT 免費層 GPT-6.2 Sol 轉分鏡表。"
-          : "全工具 Pro 訂閱可完整火力全開：Gemini Helium + Nano Banana 3 + Omni 1.2 Flash + Lyria 4 視覺音訊一條龍，搭配 Claude Sonnet 5.5 與 GPT-6.2 Sol 實現極速量產。",
+          ? "零元創作者平替：Gemini App 免費版 Helium 抓 10 組趨勢選題＋免費體驗 Nano Banana 3 生圖 → Claude 免費層 Sonnet 5.6 分批寫稿 → ChatGPT 免費層 GPT-6.2 Sol 轉分鏡表。"
+          : "全工具 Pro 訂閱可完整火力全開：Gemini Helium + Nano Banana 3 + Omni 1.2 Flash + Lyria 4 視覺音訊一條龍，搭配 Claude Sonnet 5.6 與 GPT-6.2 Sol 實現極速量產。",
         efficiencyBoostPercent: 430,
       },
       pipeline: [
@@ -506,16 +506,16 @@ export function buildFallbackPlan(
           stepNumber: 2,
           title: "黃金 3 秒強鉤子與零 AI 味口播逐字稿精寫",
           provider: "claude",
-          recommendedModel: "Claude Sonnet 5.5",
+          recommendedModel: "Claude Sonnet 5.6",
           releaseTag: "2026 高速創作主力",
           exactFeature: "Claude Writing Styles 口語風格鎖定 + Artifacts 腳本畫布",
           whyThisTool:
-            "Claude Sonnet 5.5 在速度與文筆質感間取得絕佳平衡，對台灣創作者口語停頓、幽默反差與情緒節奏的掌握度領先群雄。",
+            "Claude Sonnet 5.6 在速度與文筆質感間取得絕佳平衡，對台灣創作者口語停頓、幽默反差與情緒節奏的掌握度領先群雄。",
           freeTierTip: quotaSuffix(
-            "將選題貼入 Claude Sonnet 5.5 撰寫口播逐字稿。",
-            "免費層每輪建議批次生成 3~4 支 50 秒腳本（約 1,500 字），既能榨出 Sonnet 5.5 最高台詞細膩度，也能完美控制在滾動免費額度內。"
+            "將選題貼入 Claude Sonnet 5.6 撰寫口播逐字稿。",
+            "免費層每輪建議批次生成 3~4 支 50 秒腳本（約 1,500 字），既能榨出 Sonnet 5.6 最高台詞細膩度，也能完美控制在滾動免費額度內。"
           ),
-          readyPrompt: `請根據以下由 Gemini Helium 整理的【10 大短影音選題矩陣】，使用 Claude Sonnet 5.5 為前 3 支主力選題撰寫 45~60 秒高留存率口播逐字稿：\n- 嚴禁「哈囉大家好我是…」等拖沓開場，第 1 句必須在 2.5 秒內拋出反常識結論或痛點。\n- 每 10~12 秒設計一個資訊轉折點（Pattern Interrupt），結尾設計自然引導收藏或留言的 CTA。\n- 用詞須完全符合台灣自然口語。\n${handoffSuffix}`,
+          readyPrompt: `請根據以下由 Gemini Helium 整理的【10 大短影音選題矩陣】，使用 Claude Sonnet 5.6 為前 3 支主力選題撰寫 45~60 秒高留存率口播逐字稿：\n- 嚴禁「哈囉大家好我是…」等拖沓開場，第 1 句必須在 2.5 秒內拋出反常識結論或痛點。\n- 每 10~12 秒設計一個資訊轉折點（Pattern Interrupt），結尾設計自然引導收藏或留言的 CTA。\n- 用詞須完全符合台灣自然口語。\n${handoffSuffix}`,
         },
         {
           stepNumber: 3,
@@ -530,7 +530,7 @@ export function buildFallbackPlan(
             "使用 GPT-6.2 Sol 在 Canvas 轉換為拍攝分鏡表格。",
             "ChatGPT 免費層運行 GPT-6.2 Sol 搭配 Canvas 局部儲存格微調，無須整張表重跑，極度節省每日免費額度。"
           ),
-          readyPrompt: `請將以下由 Claude Sonnet 5.5 完成的【高留存口播逐字稿】，在 Canvas 轉換為標準拍剪分鏡表（Markdown 表格）：\n欄位必須包含：【秒數區間】、【口播台詞】、【A-Roll 鏡位設計】、【螢幕大字卡（限 8 字內）】、【Nano Banana 3 分鏡圖編修指令】與【Gemini Omni 1.2 Flash 動態 B-Roll / Lyria 4 音效提示詞】。\n${handoffSuffix}`,
+          readyPrompt: `請將以下由 Claude Sonnet 5.6 完成的【高留存口播逐字稿】，在 Canvas 轉換為標準拍剪分鏡表（Markdown 表格）：\n欄位必須包含：【秒數區間】、【口播台詞】、【A-Roll 鏡位設計】、【螢幕大字卡（限 8 字內）】、【Nano Banana 3 分鏡圖編修指令】與【Gemini Omni 1.2 Flash 動態 B-Roll / Lyria 4 音效提示詞】。\n${handoffSuffix}`,
         },
         {
           stepNumber: 4,
@@ -548,14 +548,14 @@ export function buildFallbackPlan(
           readyPrompt: `請依據 Step 3 分鏡表中的視覺與音訊欄位，依序生成本支短影音的吸睛多模態素材：\n1. 【Nano Banana 3 首圖／分鏡編修】：高對比 9:16 豎屏構圖、主體表情張力特寫與精準繁體標題字卡留白區。\n2. 【Gemini Omni 1.2 Flash 3 秒動態 B-Roll】：快節奏鏡頭推進（Push-in）、科技光影動態轉場。\n3. 【Lyria 4 背景配樂】：128 BPM 現代俐落電子節拍，於第 3 秒與第 15 秒設置明顯節奏斷點。\n${handoffSuffix}`,
         },
       ],
-      step1ExecutionPrompt: `你現在是頂尖短影音內容增長總監。請針對需求：「${req.project}」${clarifiedNote}，直接產出第一階段可立即開拍的【10 支爆款短影音選題企劃＋首支黃金腳本分鏡示範】（台灣繁體中文，整合 2026/12 最新 Gemini Helium → Claude Sonnet 5.5 → GPT-6.2 Sol → Nano Banana 3 / Omni 1.2 Flash 流水線）：\n1. 每週 10 支短影音選題排程矩陣（含選題分類、前 3 秒鉤子台詞、目標互動指標）\n2. 主打第 1 支示範影片完整 50 秒口播稿（標註語氣停頓與重音）\n3. 對應逐秒分鏡、字卡與 Nano Banana 3 / Gemini Omni 1.2 Flash 視覺執行表（Markdown 表格）\n4. 批次拍剪半天搞定 10 支的工業化 SOP 檢核表。`,
+      step1ExecutionPrompt: `你現在是頂尖短影音內容增長總監。請針對需求：「${req.project}」${clarifiedNote}，直接產出第一階段可立即開拍的【10 支爆款短影音選題企劃＋首支黃金腳本分鏡示範】（台灣繁體中文，整合 2026/12 最新 Gemini Helium → Claude Sonnet 5.6 → GPT-6.2 Sol → Nano Banana 3 / Omni 1.2 Flash 流水線）：\n1. 每週 10 支短影音選題排程矩陣（含選題分類、前 3 秒鉤子台詞、目標互動指標）\n2. 主打第 1 支示範影片完整 50 秒口播稿（標註語氣停頓與重音）\n3. 對應逐秒分鏡、字卡與 Nano Banana 3 / Gemini Omni 1.2 Flash 視覺執行表（Markdown 表格）\n4. 批次拍剪半天搞定 10 支的工業化 SOP 檢核表。`,
       sources: [
         {
           title: "Google DeepMind — Gemini Helium (12/18)、Nano Banana 3 (12/8) 與 Omni 1.2 Flash 總覽",
           url: FRONTIER_MODEL_CATALOG.gemini.officialUrl,
         },
         {
-          title: "Anthropic Support — Claude Sonnet 5.5 與 Writing Styles 創作工作流指南",
+          title: "Anthropic Support — Claude Sonnet 5.6 與 Writing Styles 創作工作流指南",
           url: FRONTIER_MODEL_CATALOG.claude.officialUrl,
         },
         {
@@ -565,7 +565,7 @@ export function buildFallbackPlan(
       ],
       searchQueries: [
         "Google Nano Banana 3 Gemini Omni 1.2 Flash Gemini Helium December 2026",
-        "Claude Sonnet 5.5 scriptwriting styles workflow 2026",
+        "Claude Sonnet 5.6 scriptwriting styles workflow 2026",
         "OpenAI GPT-6.2 Sol ChatGPT Canvas batch storyboard 2026",
       ],
       verifiedAt: SNAPSHOT_VERIFIED_DATE,
@@ -574,7 +574,7 @@ export function buildFallbackPlan(
 
   // General customized 2026/12 frontier scenario
   return {
-    summary: `以 12/18 最新發布的 Gemini Helium（1M 長視窗）聯網檢索最新外部事實，交棒 Claude Fable 5.2 / Opus 5.5 建構高嚴密度核心方案與架構圖，最後由 12/11 新旗艦 GPT-6.3 Astra 進行跨視角紅隊審查與交付封裝${clarifiedNote}。`,
+    summary: `以 12/18 最新發布的 Gemini Helium（1M 長視窗）聯網檢索最新外部事實，交棒 Claude Fable 5.2 / Opus 5.6 建構高嚴密度核心方案與架構圖，最後由 12/11 新旗艦 GPT-6.3 Astra 進行跨視角紅隊審查與交付封裝${clarifiedNote}。`,
     capabilityDeltas: [
       {
         tool: "Gemini",
@@ -588,11 +588,11 @@ export function buildFallbackPlan(
       },
       {
         tool: "Claude",
-        featureName: "Claude Fable 5.2 / Opus 5.5 + Managed Agents & Artifacts",
+        featureName: "Claude Fable 5.2 / Opus 5.6 + Managed Agents & Artifacts",
         oldWay:
           "❌ 舊做法／已退役模型對比：早期舊世代 Claude 3.5 / 4 在超長程多步驟規劃容易遺忘前段限制條件。",
         newWay:
-          "由長程推理旗艦 Claude Fable 5.2 或 Opus 5.5（免費平替：Sonnet 5.5）在 Artifacts 一次產出邏輯嚴密的台灣繁中交付文件與流程圖。",
+          "由長程推理旗艦 Claude Fable 5.2 或 Opus 5.6（免費平替：Sonnet 5.6）在 Artifacts 一次產出邏輯嚴密的台灣繁中交付文件與流程圖。",
         whyItMatters:
           "核心產出品質可直接端上檯面交付決策層，大幅減少人工重寫幅度。",
       },
@@ -611,7 +611,7 @@ export function buildFallbackPlan(
       savedHoursPerWeek: "13.5 小時",
       recommendedStackCost: recommendedCostLabel,
       freeAlternativeNote: zeroCost
-        ? "100% 零元最新平替路徑：Gemini App 免費版跑 Gemini Helium 聯網查證 → Claude 免費層 Sonnet 5.5 單輪產出主方案 → ChatGPT 免費層 GPT-6.2 Sol Canvas 收尾潤飾。"
+        ? "100% 零元最新平替路徑：Gemini App 免費版跑 Gemini Helium 聯網查證 → Claude 免費層 Sonnet 5.6 單輪產出主方案 → ChatGPT 免費層 GPT-6.2 Sol Canvas 收尾潤飾。"
         : "以您現有主力訂閱執行核心重度環節，其餘聯網查證（Gemini Helium）與交叉審查皆由免費層最新模型補位，CP 值最大化。",
       efficiencyBoostPercent: 335,
     },
@@ -635,14 +635,14 @@ export function buildFallbackPlan(
         stepNumber: 2,
         title: "核心交付方案長程建構與視覺化流程設計",
         provider: "claude",
-        recommendedModel: zeroCost ? "Claude Sonnet 5.5" : "Claude Opus 5.5",
+        recommendedModel: zeroCost ? "Claude Sonnet 5.6" : "Claude Opus 5.6",
         releaseTag: zeroCost ? "2026 免費可用主力" : "2026 深度知識主力",
         exactFeature: "Claude Artifacts 結構化文件與 Mermaid 圖表（進階可選 Fable 5.2）",
         whyThisTool:
-          "Claude 5.5 家族與 Fable 5.2 在長程邏輯組織、細節完整度與台灣專業繁體中文表達上為目前業界標竿。",
+          "Claude 5.6 家族與 Fable 5.2 在長程邏輯組織、細節完整度與台灣專業繁體中文表達上為目前業界標竿。",
         freeTierTip: quotaSuffix(
           "在 Claude 生成核心方案初稿與流程圖。",
-          "免費戶可直接使用 Claude Sonnet 5.5（將 Step 1 摘要一次完整貼入，指定單輪輸出完整方案與流程圖）；付費戶可切換 Opus 5.5 或 Fable 5.2 處理超複雜推演。"
+          "免費戶可直接使用 Claude Sonnet 5.6（將 Step 1 摘要一次完整貼入，指定單輪輸出完整方案與流程圖）；付費戶可切換 Opus 5.6 或 Fable 5.2 處理超複雜推演。"
         ),
         readyPrompt: `請根據以下由 Gemini Helium 查證完成的【決策事實與任務規格】，在 Claude Artifacts 撰寫完整可執行的核心方案文件（台灣專業繁體中文）：\n- 必須包含：執行摘要、分階段落地步驟、資源配置表、Mermaid 執行流程圖，以及具體驗收指標（KPI）。\n${handoffSuffix}`,
       },
@@ -662,14 +662,14 @@ export function buildFallbackPlan(
         readyPrompt: `請扮演嚴格的專案審查委員，檢視以下【核心方案文件】：\n1. 挑出 3 個最可能導致執行卡關的現實盲點並補上應變方案。\n2. 將整份計畫提煉為「一頁式決策摘要」與「每日執行 CheckList」，確保今天就能立刻動工。\n${handoffSuffix}`,
       },
     ],
-    step1ExecutionPrompt: `你現在是頂尖專案架構顧問。請針對「${req.role}」的任務需求：「${req.project}」${clarifiedNote}，直接產出第一階段可立即帶走使用的【專案核心執行藍圖與架構規格書】（台灣繁體中文，對齊 2026/12 最新 Gemini Helium → Claude 5.5 / Fable 5.2 → GPT-6.3 Astra / 6.2 Sol 工作流）：\n1. 核心目標定義與成功驗收標準（含關鍵量化指標）\n2. 分階段執行架構與資源配置矩陣（Markdown 表格）\n3. 關鍵風險預判與防呆應變對策\n4. 今日即可啟動的 Step-by-Step 首日行動清單。`,
+    step1ExecutionPrompt: `你現在是頂尖專案架構顧問。請針對「${req.role}」的任務需求：「${req.project}」${clarifiedNote}，直接產出第一階段可立即帶走使用的【專案核心執行藍圖與架構規格書】（台灣繁體中文，對齊 2026/12 最新 Gemini Helium → Claude 5.6 / Fable 5.2 → GPT-6.3 Astra / 6.2 Sol 工作流）：\n1. 核心目標定義與成功驗收標準（含關鍵量化指標）\n2. 分階段執行架構與資源配置矩陣（Markdown 表格）\n3. 關鍵風險預判與防呆應變對策\n4. 今日即可啟動的 Step-by-Step 首日行動清單。`,
     sources: [
       {
         title: "Google AI — Gemini Helium (12/18) 與 Gemini 4 系列官方文件",
         url: FRONTIER_MODEL_CATALOG.gemini.officialUrl,
       },
       {
-        title: "Anthropic — Claude Fable 5.2 與 Opus / Sonnet 5.5 官方模型指南",
+        title: "Anthropic — Claude Fable 5.2 與 Opus / Sonnet 5.6 官方模型指南",
         url: FRONTIER_MODEL_CATALOG.claude.officialUrl,
       },
       {
@@ -679,7 +679,7 @@ export function buildFallbackPlan(
     ],
     searchQueries: [
       "Gemini Helium December 2026 Google Search grounding capabilities",
-      "Claude Fable 5.2 Claude Opus 5.5 Sonnet 5.5 official overview",
+      "Claude Fable 5.2 Claude Opus 5.6 Sonnet 5.6 official overview",
       "OpenAI GPT-6.3 Astra GPT-6.2 Sol Responses Canvas December 2026",
     ],
     verifiedAt: SNAPSHOT_VERIFIED_DATE,
@@ -760,7 +760,7 @@ export function buildFallbackVerify(
           criterion: "1. 預算合規與免費最新平替",
           passed: false,
           note: zeroCost
-            ? "雖已採用 2026/12 最新模型，但未明確點出免費版配額邊界（如 Gemini App 免費版 Helium 1M 批次上傳、Claude 5.5 滾動配額防斷鏈技巧）。"
+            ? "雖已採用 2026/12 最新模型，但未明確點出免費版配額邊界（如 Gemini App 免費版 Helium 1M 批次上傳、Claude 5.6 滾動配額防斷鏈技巧）。"
             : "尚未完整說明如何榨乾既有單一訂閱並以免費層最新模型（如 Gemini Helium / GPT-6.2 Sol）零成本補位。",
         },
         {
@@ -801,13 +801,13 @@ export function buildFallbackVerify(
         criterion: "1. 預算合規與免費最新平替",
         passed: true,
         note: zeroCost
-          ? "完全符合 $0 免費黨限制！已精準配置 Gemini App 免費版 Helium (1M 視窗)、Claude Sonnet 5.5 與 GPT-6.2 Sol 免費批次技巧。"
+          ? "完全符合 $0 免費黨限制！已精準配置 Gemini App 免費版 Helium (1M 視窗)、Claude Sonnet 5.6 與 GPT-6.2 Sol 免費批次技巧。"
           : `完全符合「${req.budget}」預算配置，發揮主力付費模型最大效益並以另外兩家 2026/12 免費層模型無縫補位。`,
       },
       {
         criterion: "2. 真・跨模型互補分工",
         passed: hasMultiModel,
-        note: "完整發揮 Google（Helium / 多模態）× Anthropic（Opus/Sonnet 5.5 / Fable 5.2）× OpenAI（GPT-6.3 Astra / 6.2 Sol）異質強項。",
+        note: "完整發揮 Google（Helium / 多模態）× Anthropic（Opus/Sonnet 5.6 / Fable 5.2）× OpenAI（GPT-6.3 Astra / 6.2 Sol）異質強項。",
       },
       {
         criterion: "3. 官方功能入口與具體性",
@@ -839,13 +839,13 @@ export function buildFallbackExecute(
     markdown = `# 📘 專題研究藍圖與文獻證據矩陣（Step 1 · Gemini Helium 實戰產出）
 
 > **對應任務**：${req.project}
-> **執行節點**：${req.stepTitle}（2026/12 最新工作流：\`Gemini Helium\` → \`Claude Sonnet 5.5\` → \`GPT-6.2 Sol\`）
+> **執行節點**：${req.stepTitle}（2026/12 最新工作流：\`Gemini Helium\` → \`Claude Sonnet 5.6\` → \`GPT-6.2 Sol\`）
 
 ---
 
 ## 一、 精煉研究題目切角建議
 
-1. **實證應用切角**：《2026 新世代跨模型代理協作（Gemini Helium 1M × Claude 5.5）對大專生學術寫作效率與查證準確度之影響分析》
+1. **實證應用切角**：《2026 新世代跨模型代理協作（Gemini Helium 1M × Claude 5.6）對大專生學術寫作效率與查證準確度之影響分析》
 2. **制度治理切角**：《從單一對話到多代理查證：高等教育導入聯網 Grounding 與科學假設推演（Claude Conjectures）之防幻覺實務框架》
 
 ---
@@ -867,7 +867,7 @@ export function buildFallbackExecute(
 | 分析維度 | 主流支持觀點 | 學界疑慮與反方限制 | 本報告切入之差異化亮點 |
 | :--- | :--- | :--- | :--- |
 | **百萬視窗文獻消化** | **Gemini Helium (1M)** 可一次吞吐 15+ 篇原文 PDF 免切碎 | 缺乏結構化提問時仍可能忽略附錄實驗限制 | 導入「原典頁碼定位＋跨模型交叉核對」機制 |
-| **引用真實性** | Google Search Grounding 可直接錨定真實公開學術來源 | 純無接地生成仍可能拼湊錯誤年份 | 強制分離「檢索查證（Gemini Helium）」與「論述撰寫（Claude Sonnet 5.5）」 |
+| **引用真實性** | Google Search Grounding 可直接錨定真實公開學術來源 | 純無接地生成仍可能拼湊錯誤年份 | 強制分離「檢索查證（Gemini Helium）」與「論述撰寫（Claude Sonnet 5.6）」 |
 | **假設推演與口試** | **Claude Conjectures** 與 **Gemini 4 Live Duplex 1** 強化批判思考 | 過度依賴代寫易削弱學生獨立論證深度 | 將 AI 定位為「方法論紅隊陪練員」而非單純代筆 |
 
 ---
@@ -875,16 +875,16 @@ export function buildFallbackExecute(
 ## 四、 12 頁口頭簡報黃金敘事配置（3 天衝刺排程）
 
 - **Day 1（Gemini Helium 1M 文獻定錨）**：於免費版 Gemini App 開啟 **Gemini Helium** 完成 P.1~P.4 證據矩陣，確認全部引用來源皆可點擊查驗。
-- **Day 2（Claude Sonnet 5.5 核心論證）**：將本藍圖貼入 **Claude Artifacts** 產出全文初稿與 Mermaid 研究架構圖，同步拆出 P.5~P.9 視覺重點。
+- **Day 2（Claude Sonnet 5.6 核心論證）**：將本藍圖貼入 **Claude Artifacts** 產出全文初稿與 Mermaid 研究架構圖，同步拆出 P.5~P.9 視覺重點。
 - **Day 3（GPT-6.2 Sol 簡報收斂＋Live Duplex 口試）**：貼入 **ChatGPT Canvas (GPT-6.2 Sol)** 壓縮每頁字卡至 3 點、18 字以內，並開啟 **Gemini 4 Live Duplex 1** 執行 2 輪全雙工教授口試模擬。
 
 ---
 
-## 五、 下一步跨模型交接摘要（可直接貼入 Step 2 Claude Sonnet 5.5）
+## 五、 下一步跨模型交接摘要（可直接貼入 Step 2 Claude Sonnet 5.6）
 
 \`\`\`json
 {
-  "handoffStage": "Step1_GeminiHelium_to_Step2_ClaudeSonnet55",
+  "handoffStage": "Step1_GeminiHelium_to_Step2_ClaudeSonnet56",
   "targetTone": "台灣嚴謹學術繁體中文（零翻譯腔）",
   "verifiedPillars": ["1M長視窗防幻覺檢索分離", "正反文獻平衡論證", "具體高教落地建議"],
   "requiredArtifacts": ["完整章節正文", "Mermaid 研究架構流程圖"]
@@ -894,7 +894,7 @@ export function buildFallbackExecute(
     markdown = `# 🚀 7 天上線訂閱制 SaaS MVP 架構與技術規格書（Step 1 · Gemini Helium 實戰產出）
 
 > **對應任務**：${req.project}
-> **執行節點**：${req.stepTitle}（2026/12 工程黃金組合：\`Gemini Helium\` → \`Claude Opus 5.5\` → \`GPT-6.3 Astra\`）
+> **執行節點**：${req.stepTitle}（2026/12 工程黃金組合：\`Gemini Helium\` → \`Claude Opus 5.6\` → \`GPT-6.3 Astra\`）
 
 ---
 
@@ -952,15 +952,15 @@ create policy "Users can view own profile"
 ## 四、 7 天極速上線衝刺排程（2026/12 三巨頭精準分工）
 
 - **Day 1~2（Gemini Helium）**：聯網確認最新 Next.js App Router 與金流 SDK 版本，初始化 Supabase Auth 與上方 SQL Migration。
-- **Day 3~4（Claude Opus 5.5 + Claude Code + MCP）**：連接本地專案脈絡，一次實作核心 AI 業務頁面、配額 Guard 與即時串流 UI。
-- **Day 5（Claude Opus 5.5）**：完成 Stripe / LemonSqueezy Checkout 與 Webhook 冪等狀態同步。
+- **Day 3~4（Claude Opus 5.6 + Claude Code + MCP）**：連接本地專案脈絡，一次實作核心 AI 業務頁面、配額 Guard 與即時串流 UI。
+- **Day 5（Claude Opus 5.6）**：完成 Stripe / LemonSqueezy Checkout 與 Webhook 冪等狀態同步。
 - **Day 6（GPT-6.3 Astra 紅隊稽核）**：將關鍵 Auth / Webhook / RLS 程式碼交由 **GPT-6.3 Astra** 深度推理獵捕 IDOR 與 Race Condition 漏洞。
 - **Day 7**：部署至 Vercel Production、完成全鏈路驗收並正式上線收款。`;
   } else if (scenario === "creator") {
     markdown = `# 🎬 每週 10 支高留存短影音選題與多模態分鏡工單（Step 1 · Gemini Helium 實戰產出）
 
 > **對應任務**：${req.project}
-> **執行節點**：${req.stepTitle}（2026/12 創作者全明星鏈：\`Gemini Helium\` → \`Claude Sonnet 5.5\` → \`GPT-6.2 Sol\` → \`Nano Banana 3 + Omni 1.2 Flash\`）
+> **執行節點**：${req.stepTitle}（2026/12 創作者全明星鏈：\`Gemini Helium\` → \`Claude Sonnet 5.6\` → \`GPT-6.2 Sol\` → \`Nano Banana 3 + Omni 1.2 Flash\`）
 
 ---
 
@@ -978,25 +978,25 @@ create policy "Users can view own profile"
 
 ## 二、 主打示範影片（#01）50 秒口播稿與多模態逐鏡分鏡表
 
-| 秒數區間 | 口播台詞（Claude Sonnet 5.5 台灣自然口語） | 視覺設計（Nano Banana 3 / Omni 1.2 Flash） | 螢幕大字卡（<=8字） | 配樂／音效（Lyria 4） |
+| 秒數區間 | 口播台詞（Claude Sonnet 5.6 台灣自然口語） | 視覺設計（Nano Banana 3 / Omni 1.2 Flash） | 螢幕大字卡（<=8字） | 配樂／音效（Lyria 4） |
 | :--- | :--- | :--- | :--- | :--- |
 | **00-03s** | 「先別急著每個月花兩千塊訂滿 AI！12 月剛開放的免費新模型你根本還沒榨乾。」 | 主講人伸手擋帳單特寫＋**Nano Banana 3** 生成高張力科技發光字卡背景 | **別急著花大錢訂AI** | 重低音煞車聲 \`Whoosh\` |
 | **03-15s** | 「很多人什麼事都硬塞給同一個舊聊天框，寫沒幾句就卡額度，文字還超有塑膠味。」 | **Gemini Omni 1.2 Flash** 生成暗色螢幕跳出紅字警告動態 B-Roll | **單一舊模型必卡關** | 警示短音效 \`Glitch Pop\` |
-| **15-35s** | 「行家現在都玩 2026 最新接力：先用 Gemini Helium 免費抓真資料，丟 Claude Sonnet 5.5 寫超順口播，再用 GPT-6.2 Sol 排分鏡！」 | 快節奏三段式霓虹色框切換，展示三巨頭最新介面絲滑接力 | **三巨頭最新接力法** | **Lyria 4** 128BPM 推進鼓點 |
+| **15-35s** | 「行家現在都玩 2026 最新接力：先用 Gemini Helium 免費抓真資料，丟 Claude Sonnet 5.6 寫超順口播，再用 GPT-6.2 Sol 排分鏡！」 | 快節奏三段式霓虹色框切換，展示三巨頭最新介面絲滑接力 | **三巨頭最新接力法** | **Lyria 4** 128BPM 推進鼓點 |
 | **35-50s** | 「我把這套 12 月最新萬用接力指令整理好了，先按收藏下次拍片直接照抄！」 | 主講人指下方收藏鈕＋展示一頁式指令攻略卡特寫 | **先按收藏直接照抄** | 清脆收尾節奏點 \`Ding\` |
 
 ---
 
 ## 三、 半天量產 10 支工業化拍剪 SOP
 
-1. **趨勢與寫稿（40 分鐘）**：由 **Gemini Helium** 定錨 10 組當週熱點，分批貼入 **Claude Sonnet 5.5** 定稿零 AI 味口播詞。
+1. **趨勢與寫稿（40 分鐘）**：由 **Gemini Helium** 定錨 10 組當週熱點，分批貼入 **Claude Sonnet 5.6** 定稿零 AI 味口播詞。
 2. **分鏡與多模態素材（50 分鐘）**：以 **GPT-6.2 Sol (Canvas)** 批次匯出分鏡工單，直接餵給 **Nano Banana 3** 產封面圖、**Gemini Omni 1.2 Flash** 產 3 秒過場 B-Roll、**Lyria 4** 產無版權配樂。
 3. **集中錄影與快剪（90 分鐘）**：搭配提詞機一次錄完 A-Roll，套入多模態素材包極速成片。`;
   } else {
     markdown = `# ⚡ 專案核心執行藍圖與架構規格書（Step 1 · Gemini Helium 實戰產出）
 
 > **對應任務**：${req.project}
-> **執行節點**：${req.stepTitle}（2026/12 最新模型接力：\`Gemini Helium\` → \`Claude Opus/Sonnet 5.5\` → \`GPT-6.3 Astra / 6.2 Sol\`）
+> **執行節點**：${req.stepTitle}（2026/12 最新模型接力：\`Gemini Helium\` → \`Claude Opus/Sonnet 5.6\` → \`GPT-6.3 Astra / 6.2 Sol\`）
 
 ---
 
@@ -1015,7 +1015,7 @@ create policy "Users can view own profile"
 | 執行階段 | 負責最新模型與核心入口 | 具體輸入材料 | 標準交付產出物 | 預計耗時 |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1：情報查證與邊界定義** | **Gemini Helium**（Deep Research + Gemini Canvas） | 原始需求＋限制條件 | 最新現況事實表、競品基準、風險清單 | 12 分鐘 |
-| **Phase 2：核心方案深度建構** | **Claude Opus 5.5 / Sonnet 5.5**（Artifacts / Fable 5.2） | Phase 1 結構化摘要 | 完整企劃／技術架構正文＋Mermaid 流程圖 | 20 分鐘 |
+| **Phase 2：核心方案深度建構** | **Claude Opus 5.6 / Sonnet 5.6**（Artifacts / Fable 5.2） | Phase 1 結構化摘要 | 完整企劃／技術架構正文＋Mermaid 流程圖 | 20 分鐘 |
 | **Phase 3：盲點挑錯與行動封裝** | **GPT-6.3 Astra / GPT-6.2 Sol**（Responses + Canvas） | Phase 2 核心方案初稿 | 紅隊風險修補定稿＋一頁式執行檢核表 | 12 分鐘 |
 
 ---
@@ -1023,15 +1023,15 @@ create policy "Users can view own profile"
 ## 三、 關鍵風險預判與防呆對策
 
 1. **過時模型誤用風險**：全程通過 **Freshness Gate** 把關，確保不誤用已退役舊世代模型，充分享受 2026/12 最新上下文與推理紅利。
-2. **免費配額觸頂風險**：善用免費開放之 **Gemini Helium (1M 視窗)** 承擔最吃 Token 的資料吞吐，並對 **Claude Sonnet 5.5** 與 **GPT-6.2 Sol** 採取單輪高密度批次指令。
-3. **單一模型盲點風險**：嚴格執行「主筆模型（Claude 5.5）與審查模型（GPT-6.3 Astra / 6.2 Sol）分離」原則，交付前攔截邏輯漏洞。
+2. **免費配額觸頂風險**：善用免費開放之 **Gemini Helium (1M 視窗)** 承擔最吃 Token 的資料吞吐，並對 **Claude Sonnet 5.6** 與 **GPT-6.2 Sol** 採取單輪高密度批次指令。
+3. **單一模型盲點風險**：嚴格執行「主筆模型（Claude 5.6）與審查模型（GPT-6.3 Astra / 6.2 Sol）分離」原則，交付前攔截邏輯漏洞。
 
 ---
 
 ## 四、 今日立即可啟動的首日行動清單（Action Checklist）
 
 - [x] **Step 1（已完成）**：以 **Gemini Helium** 基準確立跨模型分工架構、配額策略與核心交付規格。
-- [ ] **Step 2**：複製上方工作流 **Step 2（Claude 5.5）專屬 Prompt**，連同本藍圖重點貼入 Claude Artifacts 產出完整主體內容。
+- [ ] **Step 2**：複製上方工作流 **Step 2（Claude 5.6）專屬 Prompt**，連同本藍圖重點貼入 Claude Artifacts 產出完整主體內容。
 - [ ] **Step 3**：將主體初稿貼入 **ChatGPT Canvas（GPT-6.3 Astra / GPT-6.2 Sol）** 完成最終盲點壓力測試與對外定稿排版。`;
   }
 
@@ -1048,14 +1048,14 @@ export function buildFallbackPulse(): Omit<ModelPulseResponse, "meta"> {
     snapshotDate: SNAPSHOT_VERIFIED_DATE,
     verifiedAt: SNAPSHOT_VERIFIED_DATE,
     headline:
-      "已載入 2026-12-20 三巨頭前線基準：Gemini Helium (12/18) ＆ Nano Banana 3 (12/8)、GPT-6.3 Astra (12/11)、Claude 5.5 / Fable 5.2 / Conjectures (12/18) 全面就緒。",
+      "已載入 2026-12-22 三巨頭前線基準：Gemini Helium (12/18) ＆ Nano Banana 3 (12/8)、GPT-6.3 Astra (12/11)、Claude 5.6 / Fable 5.2 / Conjectures (12/18) 全面就緒。",
     providerNotes: {
       gemini:
         "Gemini Helium（12/18 發布・1M 視窗免費可用）＋ Gemini 4 Carbon/Neon ＋ Nano Banana 3 (12/8)；gemini-2.5-flash 已於 12/1 棄用。",
       chatgpt:
         "GPT-6.3 Astra（12/11 旗艦深度推理）＋ GPT-6.2 Sol（高速低成本多步）；GPT-5.6 將於 12/23 退役。",
       claude:
-        "Claude Fable 5.2 ＋ Opus 5.5 / Sonnet 5.5 / Haiku 5.5 ＋ Claude Conjectures（12/18 科學探索）。",
+        "Claude Fable 5.2 ＋ Opus 5.6 / Sonnet 5.6 / Haiku 5.5 ＋ Claude Conjectures（12/18 科學探索）。",
     },
     sources: [
       {

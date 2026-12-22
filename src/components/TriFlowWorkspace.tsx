@@ -120,7 +120,7 @@ const PRESET_SCENARIOS: PresetScenario[] = [
   {
     id: "dev",
     title: "💻 開發者單訂 Claude：一週上線訂閱制 SaaS MVP",
-    subtitle: "串聯 Claude Opus 5.5 + Gemini Helium + GPT-6.3 Astra 紅隊審查",
+    subtitle: "串聯 Claude Opus 5.6 + Gemini Helium + GPT-6.3 Astra 紅隊審查",
     badge: "單一訂閱效益最大化",
     role: "全端開發者 / 獨立開發",
     budget: "單訂 Claude Pro ($20/月)",
@@ -130,7 +130,7 @@ const PRESET_SCENARIOS: PresetScenario[] = [
   {
     id: "creator",
     title: "🎬 創作者全工具：每週量產 10 支短影音與分鏡",
-    subtitle: "結合 Nano Banana 3 生圖 + Omni 1.2 Flash 生影 + Sonnet 5.5 口播",
+    subtitle: "結合 Nano Banana 3 生圖 + Omni 1.2 Flash 生影 + Sonnet 5.6 口播",
     badge: "2026/12 跨模態量產",
     role: "自媒體創作者 / 行銷",
     budget: "全工具訂閱 Pro ($60+/月)",
@@ -521,7 +521,7 @@ export function TriFlowWorkspace() {
               : `PLAN #${attempt} 針對瑕疵重編排`,
           title:
             attempt === 1
-              ? "正在聯網查證 2026/12 三巨頭最新官方模型（Helium / GPT-6.3 Astra / Claude 5.5）與免費額度..."
+              ? "正在聯網查證 2026/12 三巨頭最新官方模型（Helium / GPT-6.3 Astra / Claude 5.6）與免費額度..."
               : `正在根據 Critic / Freshness Gate 退回工單執行第 ${attempt} 輪最新模型重修...`,
           detail:
             attempt === 1
@@ -1866,7 +1866,7 @@ export function TriFlowWorkspace() {
       <footer className="mt-12 border-t border-slate-800/90 py-6 text-center text-sm text-[#CBD5E1]">
         <div className="mx-auto max-w-5xl px-4 md:px-6 flex flex-wrap items-center justify-between gap-3">
           <span>
-            TriFlow Agent — 2026/12 最新三巨頭（GPT-6.3 Astra × Gemini Helium × Claude 5.5）自主編排系統
+            TriFlow Agent — 2026/12 最新三巨頭（GPT-6.3 Astra × Gemini Helium × Claude 5.6）自主編排系統
           </span>
           <span className="font-mono text-sm text-slate-400">
             Model Tier Routing · Freshness Gate · 4-Layer API Guard

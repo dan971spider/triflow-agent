@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
         strictMode && attempt === 1
           ? `【🔥 嚴格審查模式（Strict Critic Mode）已開啟 — 第 1 輪初審】
 請採取極高標準進行挑剔審查！只要發現以下任一瑕疵，請扣分至 72~79 分（passed: false），並於 issuesToFix 開出明確修改工單以觸發自動重修：
-- freeTierTip 未明確點出免費最新平替（如 Gemini App 免費版 Helium 1M 視窗、Claude Sonnet 5.5 滾動配額、GPT-6.2 Sol Canvas 局部微調）與單輪批次技巧（扣 15 分）
+- freeTierTip 未明確點出免費最新平替（如 Gemini App 免費版 Helium 1M 視窗、Claude Sonnet 5.6 滾動配額、GPT-6.2 Sol Canvas 局部微調）與單輪批次技巧（扣 15 分）
 - readyPrompt 未明確包含結構化【跨模型交接輸出契約】（扣 12 分）`
           : `【審查標準（目前為第 ${attempt} 輪審查）】
 總分 >= 85 且 5 大紅線全數合規即判定 passed: true。若為第 2 輪以上重修且已針對過時模型、免費額度細節與跨模型交接結構完成強化，請給予 88~96 分肯定。`;
@@ -124,7 +124,7 @@ ${buildFrontierCatalogPromptContext(today)}
 ${strictRubric}
 
 【必查 5 大硬性紅線】
-1. 預算合規與免費最新平替：零元免費黨不可被迫使用純高價付費模型，必須標明免費最新平替（如 Gemini App 免費版 Helium、Claude Sonnet 5.5 免費層、GPT-6.2 Sol 免費層）。
+1. 預算合規與免費最新平替：零元免費黨不可被迫使用純高價付費模型，必須標明免費最新平替（如 Gemini App 免費版 Helium、Claude Sonnet 5.6 免費層、GPT-6.2 Sol 免費層）。
 2. 真・跨模型互補分工：至少善用 2~3 家不同模型強項，不可全塞同一家。
 3. 官方功能入口與具體性：是否點出 2026/12 具體功能入口（如 Gemini Canvas、Claude Code + MCP Tunnels、ChatGPT Responses / Canvas、Nano Banana 3、Claude Conjectures）。
 4. Prompt 跨模型交接可執行度：readyPrompt 是否具備清楚結構化交接契約。

@@ -6,6 +6,7 @@ import {
   buildFrontierCatalogPromptContext,
   formatTaipeiTimestamp,
 } from "@/lib/modelCatalog";
+import { getCachedOfficialModelRadar } from "@/lib/officialModelRadar";
 import {
   CapabilityDelta,
   PipelineStep,
@@ -87,13 +88,13 @@ function defaultFrontierModelForProvider(
   if (provider === "claude") {
     return zeroBudget
       ? {
-          model: "Claude Sonnet 5.5",
-          tag: "2026 高速平衡主力",
+          model: "Claude Sonnet 5.6",
+          tag: "2026/12 最新 (12/21 發布)",
           feature: "Claude Artifacts + Writing Styles",
         }
       : {
-          model: "Claude Opus 5.5",
-          tag: "2026 長程主力推薦",
+          model: "Claude Opus 5.6",
+          tag: "2026/12 最新 (12/21 發布)",
           feature: "Claude Code + MCP Tunnels + Artifacts",
         };
   }
@@ -195,15 +196,36 @@ ${previousIssues.map((issue, idx) => `${idx + 1}. ${issue}`).join("\n")}
         ? `\n- 使用者補充釐清條件：${clarifications}`
         : "";
 
+      // 非阻塞唯讀參考 1 小時自動巡檢快取之候選新模型（不影響底層執行模型，逾時或失敗直接略過）
+      let radarCandidatesHint = "";
+      try {
+        const radarSnapshot = await Promise.race([
+          getCachedOfficialModelRadar(),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 1200)),
+        ]);
+        if (radarSnapshot && radarSnapshot.detectedCandidates.length > 0) {
+          const lines = radarSnapshot.detectedCandidates
+            .slice(0, 6)
+            .map(
+              (c) =>
+                `- [${c.provider}] ${c.modelName}（官方來源：${c.sourceUrl}）`
+            )
+            .join("\n");
+          radarCandidatesHint = `\n【📡 官方雷達 1 小時內最新偵測候選（唯讀補充參考）】：\n${lines}\n（若經 Google Search 印證屬實且適合本任務，可於推薦結果補充提及。）\n`;
+        }
+      } catch {
+        // Ignore non-blocking radar cache read errors
+      }
+
       const prompt = `今天是 ${today}。你必須檢索 OpenAI、Google、Anthropic 截至本月（2026 年 12 月）最新發布的模型與功能，嚴禁推薦已退役舊世代模型。
 
 你是「TriFlow Agent — AI 三巨頭跨模型工作流自主編排架構師」（全繁體中文，台灣專業自然用語）。
 請務必透過 Google Search 同步覆蓋查證三家官方最新更新：
 1. OpenAI Model Release Notes（GPT-6.3 Astra、GPT-6.2 Sol、ChatGPT Responses / Canvas）
 2. Google DeepMind / AI Studio 最新模型（Gemini Helium [12/18 發布, 1M 視窗免費可用]、Gemini 4 Carbon / Neon / Hydrogen、Nano Banana 3 [12/8 生圖]、Gemini Omni 1.2 Flash、Lyria 4、Gemini 4 Live Duplex 1）
-3. Anthropic Claude Models Overview（Claude Fable 5.2、Claude Opus 5.5、Claude Sonnet 5.5、Claude Haiku 5.5、Claude Conjectures [12/18 發布]、Claude Code + MCP Tunnels）
+3. Anthropic Claude Models Overview（Claude Opus 5.6 [12/21 發布]、Claude Sonnet 5.6 [12/21 發布]、Claude Fable 5.2、Claude Haiku 5.5、Claude Conjectures [12/18 發布]、Claude Code + MCP Tunnels）
 
-${buildFrontierCatalogPromptContext(today)}
+${buildFrontierCatalogPromptContext(today)}${radarCandidatesHint}
 
 【使用者需求】
 - 職業角色：${role}
@@ -213,10 +235,10 @@ ${retryDirective}
 【編排鐵律】
 1. 真・跨模型互補：pipeline 規劃 3~4 個接力步驟，至少分配給 2~3 家不同模型（"gemini" | "claude" | "chatgpt"）。
 2. 每張步驟卡必須明確填寫 3 層精準資訊：
-   - recommendedModel：2026/12 最新模型版本（例如 "Gemini Helium"、"Claude Opus 5.5"、"Claude Sonnet 5.5"、"GPT-6.3 Astra"、"GPT-6.2 Sol"、"Nano Banana 3 + Gemini Omni 1.2 Flash"）
+   - recommendedModel：2026/12 最新模型版本（例如 "Gemini Helium"、"Claude Opus 5.6"、"Claude Sonnet 5.6"、"GPT-6.3 Astra"、"GPT-6.2 Sol"、"Nano Banana 3 + Gemini Omni 1.2 Flash"）
    - releaseTag：發布新鮮度標籤（例如 "2026/12 最新"、"2026/11 旗艦"）
    - exactFeature：具體功能入口與定位（例如 "Gemini Canvas + Deep Research"、"Claude Code + MCP Tunnels"、"ChatGPT Responses + Canvas"）
-3. 嚴格遵守預算：若為免費黨（$0），recommendedStackCost 必須為 NT$ 0 / 月，且優先選用免費可用之最新模型（如 Gemini App 免費版 Helium、Claude Sonnet 5.5 免費層、GPT-6.2 Sol 免費層）。
+3. 嚴格遵守預算：若為免費黨（$0），recommendedStackCost 必須為 NT$ 0 / 月，且優先選用免費可用之最新模型（如 Gemini App 免費版 Helium、Claude Sonnet 5.6 免費層、GPT-6.2 Sol 免費層）。
 4. capabilityDeltas 的 oldWay 可對比過去舊世代做法，但 newWay、featureName 與 pipeline 絕不可推薦已退役舊模型！
 5. step1ExecutionPrompt 長度控制在 300~1100 字內。請「只輸出合法 JSON 物件」，結構嚴格如下：
 
@@ -242,7 +264,7 @@ ${retryDirective}
       "stepNumber": 1,
       "title": "步驟標題",
       "provider": "gemini" | "claude" | "chatgpt",
-      "recommendedModel": "例如 Gemini Helium / Claude Opus 5.5 / GPT-6.3 Astra",
+      "recommendedModel": "例如 Gemini Helium / Claude Opus 5.6 / GPT-6.3 Astra",
       "releaseTag": "例如 2026/12 最新",
       "exactFeature": "例如 Gemini Canvas + Deep Research",
       "whyThisTool": "為何這一步選這顆 2026/12 最新模型",

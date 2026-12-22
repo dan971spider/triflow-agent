@@ -1,6 +1,6 @@
 # TriFlow Agent — AI 三巨頭跨模型工作流自主編排 Agent（2026/12 Frontier Edition）
 
-> **一句話定位**：100% 鎖定 **2026 年 12 月最新官方前線陣容**（`GPT-6.3 Astra` / `6.2 Sol` × `Gemini Helium` / `Nano Banana 3` × `Claude 5.5` / `Fable 5.2`）——透過具備「**分層模型路由 → 主動意圖補問 → 動態日期聯網檢索 → Freshness Gate 反過時自檢與自動重試 → 站內實戰沙盒產出 → 隨時中止控制**」完整閉環的自主 Agent，為使用者編排零過時、最省錢高效的跨模型接力工作流。
+> **一句話定位**：100% 鎖定 **2026 年 12 月最新官方前線陣容**（`GPT-6.3 Astra` / `6.2 Sol` × `Gemini Helium` / `Nano Banana 3` × `Claude 5.6` / `Fable 5.2`）——透過具備「**分層模型路由 → 主動意圖補問 → 動態日期聯網檢索 → Freshness Gate 反過時自檢與自動重試 → 站內實戰沙盒產出 → 隨時中止控制**」完整閉環的自主 Agent，為使用者編排零過時、最省錢高效的跨模型接力工作流。
 
 ---
 
@@ -10,7 +10,7 @@
 - **正式競賽網站（Vercel Live Demo）**：[https://your-triflow-agent.vercel.app](https://your-triflow-agent.vercel.app) <!-- 部署後貼上 Vercel 網址 -->
 - **雙重資料新鮮度信任徽章**：
   - 即時聯網模式顯示 `🟢 Live Verified · YYYY-MM-DD HH:mm`。
-  - 未設定 API Key 或保護降級時誠實顯示 `🟡 Snapshot · 2026-12-20 最新基準快照`，並可於右上角點擊 **「API Key」** 填入個人金鑰（僅存於瀏覽器 `localStorage`）一鍵解鎖即時聯網推理。
+  - 未設定 API Key 或保護降級時誠實顯示 `🟡 Snapshot · 2026-12-22 最新基準快照`，並可於右上角點擊 **「API Key」** 填入個人金鑰（僅存於瀏覽器 `localStorage`）一鍵解鎖即時聯網推理。
 
 ---
 
@@ -26,19 +26,19 @@
 | **4. 雙層反過時檢查與 Critic 自檢重試**<br/>*(Freshness Gate & Bounded Retry)* | 球員兼裁判，輸出已棄用舊模型或違反免費預算也照單全收 | **第 1 層確定性 Regex 黑名單**掃描已退役模型（如舊世代 GPT-4o / o1 / o3 / 5.6、Claude 3.5~4.5、Gemini 1.5~2.5 / 4 Argon），命中即強制壓至 **`< 70 分`** 並退回；**第 2 層 AI Critic** 審核 5 大紅線，未達 85 分自動觸發 **Retry #2**（硬上限 2 次） | `src/lib/modelCatalog.ts`<br/>`POST /api/agent/verify` |
 | **5. 站內實戰執行沙盒**<br/>*(Actionable Execution Sandbox)* | 僅給出建議步驟，使用者仍須自己從空白頁摸索 | 通過五大紅線驗證後，自動於站內沙盒執行 Step 1 產出可複製、可下載 `.md` 的高完成度成品（支援微調指令重跑） | `POST /api/agent/execute`<br/>`ResultsDashboard.tsx` |
 | **6. 毫秒級隨時停止機制**<br/>*(Real-Time Abort Control)* | 按下送出後無法取消進行中的多步請求 | 全流程綁定原生 **`AbortController`**，執行途中點擊紅色 **`⏹ 立即停止 Agent`** 立即切斷連線、寫入 `STOPPED_BY_USER` 並保留已完成進度 | `abortRef.current.abort()`<br/>`AgentTracePanel.tsx` |
-| **7. 四層防呆與優雅降級**<br/>*(4-Layer Guard & Zero-Crash)* | 遇無金鑰、限流或 JSON 雜訊直接跳 500 紅字崩潰 | 整合**同源防盜打、雙層滑動視窗限流、字數硬上限（500/300/1500）、抗雜訊 JSON 擷取與 `2026-12-20` 最新基準快照降級**，確保評審 **100% 零紅字當機** | `src/lib/guard.ts`<br/>`src/lib/json-extractor.ts` |
+| **7. 四層防呆與優雅降級**<br/>*(4-Layer Guard & Zero-Crash)* | 遇無金鑰、限流或 JSON 雜訊直接跳 500 紅字崩潰 | 整合**同源防盜打、雙層滑動視窗限流、字數硬上限（500/300/1500）、抗雜訊 JSON 擷取與 `2026-12-22` 最新基準快照降級**，確保評審 **100% 零紅字當機** | `src/lib/guard.ts`<br/>`src/lib/json-extractor.ts` |
 
 ---
 
 ## 📊 2026/12 三巨頭最新前線模型基準表（`src/lib/modelCatalog.ts`）
 
-全站「三巨頭最新前線模型看板（Live Model Pulse）」、Fallback 基準引擎與 Critic Freshness Gate 共用以下 `2026-12-20` 驗證快照：
+全站「三巨頭最新前線模型看板（Live Model Pulse）」、Fallback 基準引擎與 Critic Freshness Gate 共用以下 `2026-12-22` 驗證快照：
 
 | 陣營 | 2026/12 最新現役主力模型 | 最新多模態與核心功能入口 | Freshness Gate 黑名單（嚴禁推薦之退役／舊模型） |
 | :--- | :--- | :--- | :--- |
 | **Google**<br/>*(Gemini)* | • **`Gemini Helium`** (`gemini-helium`, **12/18 最新發布**, 1M 視窗免費／付費皆可用)<br/>• **`Gemini 4 Carbon / Neon`** (2026/11 頂級推理旗艦)<br/>• **`Gemini 4 Hydrogen`**、`Gemini 3.5 Flash-Lite` | `Nano Banana 3` (12/8 生圖編修)、`Gemini Omni 1.2 Flash` (生影)、`Lyria 4` (配樂)、`Gemini 4 Live Duplex 1`、`Gemini Canvas`、`Deep Research` | ❌ `gemini-2.5-flash` (12/1 已棄用)、`gemini-4-argon` (12/15 已棄用)、`Gemini 1.5 / 2.0` |
 | **OpenAI**<br/>*(ChatGPT)* | • **`GPT-6.3 Astra`** (**12/11 最新發布**, 旗艦深度推理／寫扣／研究)<br/>• **`GPT-6.2 Sol`** (2026/11 高速低成本多步驟主力)<br/>• `GPT-6.2 Astra`、`GPT-6.1 Terra`、`GPT-6 Luna` | `ChatGPT Responses`、`ChatGPT Canvas`、`Deep Research Agents` | ❌ `GPT-5.6 Sol/Terra` (12/23 退役)、`GPT-4o`、`GPT-4.5`、`o1`、`o3` |
-| **Anthropic**<br/>*(Claude)* | • **`Claude Fable 5.2`** (2026/11 長程 Agent 與複雜推理旗艦)<br/>• **`Claude Opus 5.5`** (長程寫扣與知識工作主力)<br/>• **`Claude Sonnet 5.5`** (高 CP 平衡主力)、`Claude Haiku 5.5` | `Claude Conjectures` (**12/18 最新科學探索**)、`Claude Code + MCP Tunnels`、`Managed Agents`、`Artifacts` | ❌ `Claude 3.5 / 3.7`、`Claude 4 / 4.5` |
+| **Anthropic**<br/>*(Claude)* | • **`Claude Fable 5.2`** (2026/11 長程 Agent 與複雜推理旗艦)<br/>• **`Claude Opus 5.6`** (長程寫扣與知識工作主力)<br/>• **`Claude Sonnet 5.6`** (高 CP 平衡主力)、`Claude Haiku 5.5` | `Claude Conjectures` (**12/18 最新科學探索**)、`Claude Code + MCP Tunnels`、`Managed Agents`、`Artifacts` | ❌ `Claude 3.5 / 3.7`、`Claude 4 / 4.5` |
 
 ---
 
@@ -82,9 +82,9 @@ flowchart TD
    - 點擊左側 **`🧪 測試主動補問：「我想用 AI 做期末報告」`**，1 秒內觀測軌跡印出 `MODEL: gemini-3.5-flash-lite` 並彈出雙題快選補問卡。
 2. **測「Freshness Gate 過時模型攔截與自動升級重試（64 分 → 95 分）」**
    - 點擊右側頂部「三巨頭最新前線模型看板」右上角的 **`實測攔截過時模型`** 按鈕。
-   - **預期行為**：系統將含退役舊模型的測試樣本送入 `/api/agent/verify`，Critic 的 **Freshness Gate** 立即攔截並壓低至 **`64/100 BLOCKED`**，自動觸發 **Retry #2** 重跑 `/api/agent/plan`，全數升級為 `Gemini Helium` / `Claude Opus 5.5` / `GPT-6.3 Astra` 後以 **`95/100 PASS`** 通過並產出沙盒成品！
+   - **預期行為**：系統將含退役舊模型的測試樣本送入 `/api/agent/verify`，Critic 的 **Freshness Gate** 立即攔截並壓低至 **`64/100 BLOCKED`**，自動觸發 **Retry #2** 重跑 `/api/agent/plan`，全數升級為 `Gemini Helium` / `Claude Opus 5.6` / `GPT-6.3 Astra` 後以 **`95/100 PASS`** 通過並產出沙盒成品！
 3. **測「2026/12 最新跨模態與單一訂閱最佳化情境」**
-   - 點擊 **`🎓 大學生免費黨`**（免費體驗 12/18 最新 `Gemini Helium` 1M 視窗）、**`💻 開發者單訂 Claude`**（`Claude Opus 5.5` + `Gemini Helium` + `GPT-6.3 Astra`）或 **`🎬 創作者全工具`**（`Gemini Helium` + `Nano Banana 3` + `Gemini Omni 1.2 Flash` + `Claude Sonnet 5.5` + `GPT-6.2 Sol`）。
+   - 點擊 **`🎓 大學生免費黨`**（免費體驗 12/18 最新 `Gemini Helium` 1M 視窗）、**`💻 開發者單訂 Claude`**（`Claude Opus 5.6` + `Gemini Helium` + `GPT-6.3 Astra`）或 **`🎬 創作者全工具`**（`Gemini Helium` + `Nano Banana 3` + `Gemini Omni 1.2 Flash` + `Claude Sonnet 5.6` + `GPT-6.2 Sol`）。
 4. **測「AbortController 隨時停止」與「重新聯網核對最新模型」**
    - 執行途中點擊紅色 **`⏹ 立即停止 Agent`** 驗證即時中止；或點擊模型看板 **`🔄 重新聯網核對最新模型`** 即時更新查證時間戳。
 
@@ -106,7 +106,7 @@ npm install
 cp .env.example .env.local
 ```
 
-打開 `.env.local` 填入您的 Gemini API Key（若留空未填，全站亦會自動以 `2026-12-20` 最新模型保護快照零報錯運行）：
+打開 `.env.local` 填入您的 Gemini API Key（若留空未填，全站亦會自動以 `2026-12-22` 最新模型保護快照零報錯運行）：
 ```env
 GEMINI_API_KEY=your_actual_gemini_api_key
 
@@ -130,13 +130,15 @@ npm run start
 triflow-agent/
 ├── src/
 │   ├── app/
-│   │   ├── api/agent/
-│   │   │   ├── triage/route.ts    # 階段 1 (Fast Tier)：需求診斷與主動補問
-│   │   │   ├── plan/route.ts      # 階段 2 (Main Tier)：動態日期注入 + Google Search 聯網編排
-│   │   │   ├── verify/route.ts    # 階段 3 (Main Tier)：Freshness Gate 黑名單 + AI 五大紅線自檢
-│   │   │   ├── execute/route.ts   # 階段 4 (Main Tier)：站內 Step 1 實戰沙盒成品生成
-│   │   │   ├── pulse/route.ts     # 模型看板 (Fast Tier)：重新聯網核對 2026/12 最新模型動態
-│   │   │   └── status/route.ts    # 零機密分層路由狀態與基準日期探針
+│   │   ├── api/
+│   │   │   ├── models/latest/route.ts # 每小時官方白名單自動巡檢雷達 API (1h Edge Cache)
+│   │   │   └── agent/
+│   │   │       ├── triage/route.ts    # 階段 1 (Fast Tier)：需求診斷與主動補問
+│   │   │       ├── plan/route.ts      # 階段 2 (Main Tier)：動態日期注入 + Google Search 聯網編排
+│   │   │       ├── verify/route.ts    # 階段 3 (Main Tier)：Freshness Gate 黑名單 + AI 五大紅線自檢
+│   │   │       ├── execute/route.ts   # 階段 4 (Main Tier)：站內 Step 1 實戰沙盒成品生成
+│   │   │       ├── pulse/route.ts     # 模型看板 (Fast Tier)：重新聯網核對 2026/12 最新模型動態
+│   │   │       └── status/route.ts    # 零機密分層路由狀態與基準日期探針
 │   │   ├── globals.css
 │   │   ├── layout.tsx
 │   │   └── page.tsx
@@ -148,7 +150,8 @@ triflow-agent/
 │   │   ├── MarkdownRenderer.tsx   # 零外部依賴 GFM 表格／程式碼渲染器
 │   │   └── Modals.tsx             # BYOK 金鑰設定與分層路由架構說明視窗
 │   ├── lib/
-│   │   ├── modelCatalog.ts        # 2026-12-20 官方最新模型基準表與 Freshness Gate 黑名單掃描器
+│   │   ├── modelCatalog.ts        # 2026-12-22 官方最新模型基準表與 Freshness Gate 黑名單掃描器
+│   │   ├── officialModelRadar.ts  # 三巨頭官方白名單並行防超時自動偵測雷達引擎
 │   │   ├── guard.ts               # 四層 API 防護 + 分層模型路由設定與無縫快照降級
 │   │   ├── gemini.ts              # @google/genai 三段模型自動容錯備援封裝
 │   │   ├── json-extractor.ts      # 平衡括號與抗雜訊 JSON 擷取器

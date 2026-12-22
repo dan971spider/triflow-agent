@@ -2,10 +2,13 @@ import { CapabilityDelta, PipelineStep, ProviderId } from "@/types/agent";
 
 /**
  * 2026/12 三巨頭官方最新前線模型基準快照
- * Snapshot Verification Baseline: 2026-12-20
+ * Snapshot Verification Baseline: 2026-12-22
  */
-export const SNAPSHOT_VERIFIED_DATE = "2026-12-20";
+export const SNAPSHOT_VERIFIED_DATE = "2026-12-22";
 
+/**
+ * ⚠️ 底層執行模型路由常數（固定維持分層路由，絕不由外部爬蟲自動覆寫）
+ */
 export const DEFAULT_GEMINI_FAST_MODEL = "gemini-3.5-flash-lite";
 export const DEFAULT_GEMINI_MAIN_MODEL = "gemini-helium";
 
@@ -150,8 +153,27 @@ export const FRONTIER_MODEL_CATALOG: Record<ProviderId, ProviderCatalogSnapshot>
     brandName: "Claude",
     vendorName: "Anthropic",
     flagshipSummary:
-      "Claude Fable 5.2 長程推理旗艦領銜，結合 Opus 5.5 / Sonnet 5.5 / Haiku 5.5 全家族與 12/18 最新 Claude Conjectures。",
+      "2026/12/21 最新發布 Claude Opus 5.6 與 Sonnet 5.6 雙主力領軍，結合 Fable 5.2 長程推理旗艦、Haiku 5.5 與 Claude Conjectures。",
     models: [
+      {
+        name: "Claude Opus 5.6",
+        apiId: "claude-opus-5-6",
+        releaseBadge: "NEW 2026/12",
+        isDecemberNew: true,
+        tierLabel: "長程寫扣・視覺推理與知識工作主力",
+        highlights:
+          "2026/12/21 最新發布！大型多檔案長程寫扣、高精準視覺推理與深度知識工作推薦主力。",
+      },
+      {
+        name: "Claude Sonnet 5.6",
+        apiId: "claude-sonnet-5-6",
+        releaseBadge: "NEW 2026/12",
+        isDecemberNew: true,
+        tierLabel: "速度與智慧最佳平衡",
+        highlights:
+          "2026/12/21 同步發布！極致自然的台灣繁體中文語感，免費與付費層皆宜的高效率創作與開發主力。",
+        freeTierAvailable: true,
+      },
       {
         name: "Claude Fable 5.2",
         apiId: "claude-fable-5-2",
@@ -159,23 +181,6 @@ export const FRONTIER_MODEL_CATALOG: Record<ProviderId, ProviderCatalogSnapshot>
         tierLabel: "最強長程 Agent 與複雜推理",
         highlights:
           "2026/11 發布，專為跨多階段自主規劃、深度架構決策與高複雜度推理打造。",
-      },
-      {
-        name: "Claude Opus 5.5",
-        apiId: "claude-opus-5-5",
-        releaseBadge: "2026 主力推薦",
-        tierLabel: "長程寫扣與深度知識工作",
-        highlights:
-          "大型多檔案全端工程、嚴謹學術長文與企業級知識工作首選主力。",
-      },
-      {
-        name: "Claude Sonnet 5.5",
-        apiId: "claude-sonnet-5-5",
-        releaseBadge: "高 CP 平衡主力",
-        tierLabel: "速度與智慧最佳平衡",
-        highlights:
-          "極致自然的台灣繁體中文語感，免費與付費層皆宜的高效率創作與程式碼主力。",
-        freeTierAvailable: true,
       },
       {
         name: "Claude Haiku 5.5",
@@ -194,7 +199,7 @@ export const FRONTIER_MODEL_CATALOG: Record<ProviderId, ProviderCatalogSnapshot>
       "Claude Artifacts / Projects / Writing Styles",
     ],
     deprecationNotice:
-      "世代交替：舊款 Claude 3.5 / 3.7 與 Claude 4 / 4.5 已由 5.5 家族與 Fable 5.2 全面取代。",
+      "世代交替：舊款 Claude 3.5 / 3.7 與 Claude 4 / 4.5 已退役，Opus / Sonnet 已於 12/21 升級至 5.6 世代。",
     officialUrl: "https://docs.anthropic.com/en/docs/about-claude/models/overview",
   },
 };
@@ -203,7 +208,7 @@ export const FRONTIER_MODEL_CATALOG: Record<ProviderId, ProviderCatalogSnapshot>
  * 為 LLM System Prompt 產生精簡的 2026/12 最新模型基準錨點文字
  */
 export function buildFrontierCatalogPromptContext(todayIso: string): string {
-  return `【📅 時間錨點與 2026 年 12 月最新模型硬性基準（驗證基準日：${todayIso}）】
+  return `【📅 時間錨點與 2026 年 12 月最新模型硬性基準（驗證基準日：${SNAPSHOT_VERIFIED_DATE}，今日：${todayIso}）】
 今天是 ${todayIso}（2026 年 12 月）。你必須 100% 採用並推薦截至 2026 年 12 月的最新現役模型與功能：
 1. OpenAI (ChatGPT) 現役主力：
    - GPT-6.3 Astra（2026/12/11 最新發布，旗艦深度推理、程式開發與研究）
@@ -214,9 +219,9 @@ export function buildFrontierCatalogPromptContext(todayIso: string): string {
    - Gemini 4 Carbon / Gemini 4 Neon（2026/11 頂級推理與複雜工程旗艦）、Gemini 4 Hydrogen、Gemini 3.5 Flash-Lite
    - 最新多模態與入口：Nano Banana 3（2026/12/08 生圖編修）、Gemini Omni 1.2 Flash（影片生成）、Lyria 4（音樂）、Gemini 4 Live / Live Duplex 1（即時語音視訊）、Gemini Canvas、Deep Research
 3. Anthropic (Claude) 現役主力：
-   - Claude Fable 5.2（2026/11 最強長程 Agent 與複雜推理）
-   - Claude Opus 5.5（長程寫扣與深度知識工作推薦主力）
-   - Claude Sonnet 5.5（速度與智慧最佳平衡，免費層亦可用）、Claude Haiku 5.5
+   - Claude Opus 5.6（API: claude-opus-5-6，2026/12/21 最新發布！長程寫扣、視覺推理與知識工作推薦主力）
+   - Claude Sonnet 5.6（API: claude-sonnet-5-6，2026/12/21 最新發布！速度與智慧最佳平衡，免費層亦可用）
+   - Claude Fable 5.2（2026/11 最強長程 Agent 與複雜推理）、Claude Haiku 5.5（claude-haiku-5-5）
    - 最新功能入口：Claude Conjectures（2026/12/18 科學探索）、Managed Agents、Claude Code + MCP Tunnels、Artifacts
 
 【🚫 嚴格禁令（Critic Freshness Gate 黑名單）】
@@ -225,8 +230,6 @@ export function buildFrontierCatalogPromptContext(todayIso: string): string {
 
 /**
  * Critic 第 5 條硬性紅線：程式確定性過時模型黑名單掃描器（Deterministic Freshness Gate）
- * 注意：僅掃描推薦欄位（pipeline 各欄位與 capabilityDeltas 的 featureName / newWay），
- * 不掃描 capabilityDeltas.oldWay（允許在「過去舊做法對比」中提及舊模型痛點）。
  */
 interface DeprecatedRule {
   label: string;
@@ -254,13 +257,13 @@ const DEPRECATED_MODEL_RULES: DeprecatedRule[] = [
     label: "Claude 3.5 / 3.7",
     regex:
       /\bclaude[-\s]*(?:(?:sonnet|opus|haiku)[-\s]*)?3(?:\.5|\.7)?\b/i,
-    replacement: "Claude Sonnet 5.5 或 Claude Opus 5.5",
+    replacement: "Claude Sonnet 5.6 或 Claude Opus 5.6",
   },
   {
     label: "Claude 4 / 4.5",
     regex:
       /\bclaude[-\s]*(?:(?:sonnet|opus|haiku)[-\s]*)?4(?:\.5)?\b/i,
-    replacement: "Claude Opus 5.5、Claude Sonnet 5.5 或 Claude Fable 5.2",
+    replacement: "Claude Opus 5.6、Claude Sonnet 5.6 或 Claude Fable 5.2",
   },
   {
     label: "Gemini 1.5 / 2.0 / 2.5",
@@ -303,7 +306,6 @@ export function scanPlanForDeprecatedModels(plan: {
   }
 
   for (const delta of plan.capabilityDeltas ?? []) {
-    // Intentionally inspect featureName and newWay, NOT oldWay!
     textsToInspect.push(delta.featureName ?? "", delta.newWay ?? "");
   }
 
@@ -340,7 +342,6 @@ export function scanPlanForDeprecatedModels(plan: {
 }
 
 export function formatTaipeiTimestamp(date: Date = new Date()): string {
-  // Format YYYY-MM-DD HH:mm in UTC+8 (Asia/Taipei)
   const taipeiMs = date.getTime() + 8 * 60 * 60 * 1000;
   const iso = new Date(taipeiMs).toISOString();
   return `${iso.slice(0, 10)} ${iso.slice(11, 16)}`;

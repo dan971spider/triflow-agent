@@ -157,6 +157,26 @@ export interface ModelPulseResponse {
   meta: AgentResponseMeta;
 }
 
+export interface DetectedModelCandidate {
+  provider: ProviderId;
+  modelName: string;
+  sourceUrl: string;
+  evidenceSnippet: string;
+  detectedAt: string;
+  status: "pending_verification";
+}
+
+export interface VendorRadarStatus {
+  provider: ProviderId;
+  brandName: string;
+  status: "live" | "fallback";
+  statusLabel: string;
+  officialUrl: string;
+  checkedUrl?: string;
+  httpStatus?: number;
+  note: string;
+}
+
 export type AgentPhase =
   | "IDLE"
   | "TRIAGE"

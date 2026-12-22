@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
       const today = new Date().toISOString().slice(0, 10);
 
       const prompt = `今天是 ${today}。你是「TriFlow Agent」的階段 1 輕量高速意圖診斷 Agent（台灣繁體中文，用語自然俐落）。
-請診斷使用者的專案需求是否足夠具體，能否直接編排 2026 年 12 月最新三巨頭（ChatGPT GPT-6.3 Astra / 6.2 Sol × Gemini Helium / 4 Carbon × Claude Fable 5.2 / 5.5）跨模型工作流。
+請診斷使用者的專案需求是否足夠具體，能否直接編排 2026 年 12 月最新三巨頭（ChatGPT GPT-6.3 Astra / 6.2 Sol × Gemini Helium / 4 Carbon × Claude Opus 5.6 / Sonnet 5.6 / Fable 5.2）跨模型工作流。
 
 【使用者背景】
 - 職業角色：${role}
